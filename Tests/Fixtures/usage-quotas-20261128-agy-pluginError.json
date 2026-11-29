@@ -1,0 +1,572 @@
+[
+  {
+    "provider": "codex",
+    "name": "Codex",
+    "icon": "codex-color",
+    "plan": "prolite",
+    "user": "user1@example.com",
+    "windows": [
+      {
+        "name": "7 days",
+        "used": 1,
+        "resetsAt": "2026-12-04T05:52:16-08:00",
+        "resetSecs": 480540,
+        "holds": {
+          "tokens": 88121600,
+          "cost": 535.9624740000003,
+          "priced": true,
+          "used": 6,
+          "routed": {
+            "calls": 1285,
+            "tokens": 5287296,
+            "cacheRead": 36611328,
+            "cost": 32.15774844000001
+          },
+          "since": "2026-11-20T05:31:12-08:00",
+          "prevAt": "2026-11-27T02:26:05.092490683-08:00"
+        },
+        "startsAt": "2026-11-27T05:52:16-08:00",
+        "trayKind": "7d"
+      },
+      {
+        "name": "Image generation",
+        "used": 0,
+        "display": "Unknown",
+        "text": true,
+        "lane": "images"
+      }
+    ],
+    "until": "2026-12-06T13:11:06Z",
+    "readAt": "2026-11-28T16:23:17.745470472-08:00",
+    "resets": {
+      "count": 2,
+      "until": "2026-12-12T22:36:07.638682Z",
+      "each": [
+        {
+          "until": "2026-12-12T22:36:07.638682Z",
+          "id": "RateLimitResetCredit_388e2e8a13d08191a44c93d0ffa80854"
+        },
+        {
+          "until": "2026-12-26T06:07:05.926443Z",
+          "id": "RateLimitResetCredit_7d86004bf2408191b6b11dbce345b5bb"
+        }
+      ]
+    },
+    "lastServedAt": "2026-11-29T00:22:38.180207618Z"
+  },
+  {
+    "provider": "antigravity",
+    "name": "Antigravity",
+    "icon": "",
+    "plan": "Google AI Ultra",
+    "user": "user2@example.com",
+    "windows": [
+      {
+        "name": "Orchestrator (Neon)",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:orchestrator (neon)",
+        "trayExtra": true
+      },
+      {
+        "name": "Orchestrator (Carbon)",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:orchestrator (carbon)",
+        "trayExtra": true
+      },
+      {
+        "name": "Orchestrator (Argon)",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:orchestrator (argon)",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-2.5-flash",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini-2.5-flash",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-2.5-flash-lite",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini-2.5-flash-lite",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3 Flash",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini 3 flash",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3.1 Flash Image",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini 3.1 flash image",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3.1 Flash Lite",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini 3.1 flash lite",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3.5 Flash Lite",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini 3.5 flash lite",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-3.8-flash-tiered",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini-3.8-flash-tiered",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-4-hydrogen-sonar",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini-4-hydrogen-sonar",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-4-hydrogen-tiered-high",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini-4-hydrogen-tiered-high",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-4-hydrogen-tiered-xhigh",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini-4-hydrogen-tiered-xhigh",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 4 Hydrogen (Orchestrator)",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "family": "Gemini",
+        "pool": "Gemini",
+        "trayKind": "name:gemini 4 hydrogen (orchestrator)",
+        "trayExtra": true
+      },
+      {
+        "name": "7 days",
+        "used": 3.9418339999999996,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "resetSecs": 369536,
+        "pool": "Gemini",
+        "holdsWhy": "low",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini · 7 days"
+      },
+      {
+        "name": "5 hours",
+        "used": 0.030680000000005148,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "resetSecs": 17659,
+        "pool": "Gemini",
+        "holdsWhy": "low",
+        "startsAt": "2026-11-29T00:17:37Z",
+        "trayKind": "5h:gemini · 5 hours"
+      },
+      {
+        "name": "7 days",
+        "used": 2.0985800000000054,
+        "resetsAt": "2026-12-03T08:21:32Z",
+        "resetSecs": 374294,
+        "pool": "Claude & GPT",
+        "startsAt": "2026-11-26T08:21:32Z",
+        "trayKind": "7d:claude & gpt · 7 days"
+      },
+      {
+        "name": "5 hours",
+        "used": 0,
+        "pool": "Claude & GPT",
+        "trayKind": "5h:claude & gpt · 5 hours"
+      }
+    ],
+    "readAt": "2026-11-28T16:23:17.934943283-08:00",
+    "lastServedAt": "2026-11-18T08:23:05.828556079Z"
+  },
+  {
+    "provider": "antigravity",
+    "name": "Antigravity",
+    "icon": "",
+    "plan": "Google AI Pro",
+    "user": "user3@example.com",
+    "windows": [
+      {
+        "name": "gemini-2.5-flash",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini-2.5-flash",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-2.5-flash-lite",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini-2.5-flash-lite",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3 Flash",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini 3 flash",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3.1 Flash Image",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini 3.1 flash image",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3.1 Flash Lite",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini 3.1 flash lite",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3.5 Flash Lite",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini 3.5 flash lite",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-3.8-flash-tiered",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini-3.8-flash-tiered",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-4-hydrogen-sonar",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini-4-hydrogen-sonar",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-4-hydrogen-tiered-high",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini-4-hydrogen-tiered-high",
+        "trayExtra": true
+      },
+      {
+        "name": "gemini-4-hydrogen-tiered-xhigh",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:17Z",
+        "resetSecs": 604799,
+        "family": "Gemini",
+        "trayKind": "name:gemini-4-hydrogen-tiered-xhigh",
+        "trayExtra": true
+      },
+      {
+        "name": "7 days",
+        "used": 0,
+        "resetsAt": "2026-12-06T00:23:18Z",
+        "resetSecs": 604799,
+        "pool": "Gemini",
+        "holdsWhy": "low",
+        "startsAt": "2026-11-29T00:23:18Z",
+        "trayKind": "7d:gemini · 7 days"
+      },
+      {
+        "name": "7 days",
+        "used": 2.0985800000000054,
+        "resetsAt": "2026-12-03T08:21:32Z",
+        "resetSecs": 374293,
+        "pool": "Claude & GPT",
+        "startsAt": "2026-11-26T08:21:32Z",
+        "trayKind": "7d:claude & gpt · 7 days"
+      },
+      {
+        "name": "5 hours",
+        "used": 0,
+        "pool": "Claude & GPT",
+        "trayKind": "5h"
+      }
+    ],
+    "readAt": "2026-11-28T16:23:18.307324339-08:00",
+    "lastServedAt": "2026-11-18T07:44:41.314741116Z"
+  },
+  {
+    "provider": "agy-cli",
+    "name": "Antigravity (local agy CLI)",
+    "icon": "antigravity-color",
+    "plan": "Google AI Ultra",
+    "user": "user4@example.com",
+    "windows": [
+      {
+        "name": "Claude Opus 5.5",
+        "used": 2.098578,
+        "resetsAt": "2026-12-03T08:21:32Z",
+        "family": "Claude",
+        "pool": "Claude & GPT",
+        "startsAt": "2026-11-26T08:21:32Z",
+        "trayKind": "7d:claude-opus-5-5",
+        "trayExtra": true
+      },
+      {
+        "name": "Claude Sonnet 5.5",
+        "used": 2.098578,
+        "resetsAt": "2026-12-03T08:21:32Z",
+        "family": "Claude",
+        "pool": "Claude & GPT",
+        "startsAt": "2026-11-26T08:21:32Z",
+        "trayKind": "7d:claude-sonnet-5-5",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 3.8 Flash",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-3.8-flash",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 4 Argon",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-4-argon",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 4 Carbon",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-4-carbon",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-4-hydrogen",
+        "trayExtra": true
+      },
+      {
+        "name": "Gemini 4 Neon",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-4-neon",
+        "trayExtra": true
+      },
+      {
+        "name": "GPT-OSS 120B",
+        "used": 2.098578,
+        "resetsAt": "2026-12-03T08:21:32Z",
+        "family": "GPT-OSS",
+        "pool": "Claude & GPT",
+        "startsAt": "2026-11-26T08:21:32Z",
+        "trayKind": "7d:gpt-oss-120b",
+        "trayExtra": true
+      },
+      {
+        "name": "Orchestrator (Argon)",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-pro-orchestrator-argon",
+        "trayExtra": true
+      },
+      {
+        "name": "Orchestrator (Carbon)",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-pro-orchestrator",
+        "trayExtra": true
+      },
+      {
+        "name": "Orchestrator (Neon)",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "family": "Gemini",
+        "pool": "Gemini",
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini-pro-orchestrator-neon",
+        "trayExtra": true
+      },
+      {
+        "name": "7 days",
+        "used": 3.941834,
+        "resetsAt": "2026-12-03T07:02:14Z",
+        "pool": "Gemini",
+        "holds": {
+          "tokens": 19674012,
+          "cost": 101.85647659959457,
+          "priced": true,
+          "used": 21.531785,
+          "routed": {
+            "calls": 516,
+            "tokens": 4236166,
+            "cacheRead": 25855597,
+            "cost": 21.931517550000013
+          },
+          "since": "2026-11-21T09:12:54Z",
+          "prevAt": "2026-11-23T11:12:14.864578973-08:00"
+        },
+        "startsAt": "2026-11-26T07:02:14Z",
+        "trayKind": "7d:gemini · 7 days"
+      },
+      {
+        "name": "5 hours",
+        "used": 0.030679,
+        "resetsAt": "2026-11-29T05:17:37Z",
+        "pool": "Gemini",
+        "holds": {
+          "tokens": 7951274,
+          "cost": 37.15018887041022,
+          "priced": true,
+          "used": 14.09432,
+          "routed": {
+            "calls": 61,
+            "tokens": 1120678,
+            "cacheRead": 3977310,
+            "cost": 5.2360665000000015
+          },
+          "since": "2026-11-22T10:12:54Z",
+          "prevAt": "2026-11-22T06:38:47.270976093-08:00"
+        },
+        "startsAt": "2026-11-29T00:17:37Z",
+        "trayKind": "5h:gemini · 5 hours"
+      },
+      {
+        "name": "7 days",
+        "used": 2.098578,
+        "resetsAt": "2026-12-03T08:21:32Z",
+        "pool": "Claude & GPT",
+        "holds": {
+          "tokens": 8442068,
+          "cost": 39.2890093,
+          "priced": true,
+          "used": 100,
+          "routed": {
+            "calls": 687,
+            "tokens": 8442068,
+            "cacheRead": 38568643,
+            "cost": 39.2890093
+          },
+          "since": "2026-11-18T07:28:26Z",
+          "prevAt": "2026-11-23T14:57:49.285737699-08:00"
+        },
+        "startsAt": "2026-11-26T08:21:32Z",
+        "trayKind": "7d:claude & gpt · 7 days"
+      },
+      {
+        "name": "5 hours",
+        "used": 0,
+        "pool": "Claude & GPT",
+        "holdsWhy": "low",
+        "trayKind": "5h:claude & gpt · 5 hours"
+      }
+    ],
+    "readAt": "2026-11-28T16:23:20.943453433-08:00"
+  },
+  {
+    "provider": "agy-cli",
+    "name": "Antigravity (local agy CLI)",
+    "icon": "antigravity-color",
+    "plan": "Google AI Pro",
+    "user": "user5@example.com",
+    "windows": [],
+    "error": "agy reports that this account is not eligible for Antigravity.",
+    "pluginError": true
+  }
+]

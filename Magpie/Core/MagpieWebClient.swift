@@ -523,9 +523,9 @@ actor MagpieWebClient {
         if all {
             query.append(URLQueryItem(name: "all", value: "1"))
         }
-        let result = try await requestJSON([RemoteUsageQuota].self, path: "/api/usage/quotas", queryItems: query)
+        let result = try await requestJSON(LossyDecodableList<RemoteUsageQuota>.self, path: "/api/usage/quotas", queryItems: query)
         let reading = result.response.value(forHTTPHeaderField: "X-Magpie-Reading") == "1"
-        return (result.value, reading)
+        return (result.value.elements, reading)
     }
 
     func refreshQuota(provider: String, user: String?) async throws -> [RemoteUsageQuota] {
@@ -534,13 +534,13 @@ actor MagpieWebClient {
             query.append(URLQueryItem(name: "user", value: user))
         }
         return try await requestJSON(
-            [RemoteUsageQuota].self,
+            LossyDecodableList<RemoteUsageQuota>.self,
             method: "POST",
             path: "/api/usage/quotas/refresh",
             queryItems: query,
             jsonBody: [:],
             timeout: 35
-        ).value
+        ).value.elements
     }
 
     func fetchSettings() async throws -> RemoteSettingsState {

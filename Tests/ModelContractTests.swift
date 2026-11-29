@@ -329,6 +329,35 @@ struct ModelContractTests {
         precondition(snap.alertCount == 1 && snap.todayCalls == 88 && !snap.isStale(relativeTo: t0.addingTimeInterval(600)))
         precondition(snap.isStale(relativeTo: t0.addingTimeInterval(9000)))
 
+        // /api/usage/quotas real response (2026-11-28, emails anonymised): the 5th row is an agy-cli
+        // Google AI Pro account with "pluginError": true (a boolean, message in "error"). It used to
+        // fail the whole array, leaving the usage page with no subscription/balance windows at all.
+        let realQuotasURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/usage-quotas-20261128-agy-pluginError.json")
+        let realQuotasData = try Data(contentsOf: realQuotasURL)
+        let realQuotas = try JSONDecoder().decode([RemoteUsageQuota].self, from: realQuotasData)
+        precondition(realQuotas.count == 5, "Boolean pluginError must not fail the quota array")
+        let lossyReal = try JSONDecoder().decode(LossyDecodableList<RemoteUsageQuota>.self, from: realQuotasData)
+        precondition(lossyReal.elements.count == 5 && lossyReal.skipped == 0)
+        precondition(lossyReal.elements.map { $0.windows.count } == [2, 18, 13, 15, 0], "First four accounts keep their quota windows")
+        precondition(lossyReal.elements.prefix(4).allSatisfy { !$0.pluginFailed && $0.pluginError == nil })
+        let agyPro = lossyReal.elements[4]
+        precondition(agyPro.provider == "agy-cli" && agyPro.plan == "Google AI Pro" && agyPro.pluginFailed && agyPro.pluginError == nil)
+        precondition((agyPro.pluginError ?? agyPro.error ?? "").contains("not eligible"), "Boolean pluginError falls back to the error message")
+        precondition(lossyReal.elements.allSatisfy { $0.balance == nil }, "Server sent no balance field")
+
+        let textPluginError = try decode([RemoteUsageQuota].self, #"[{"provider":"x","pluginError":"boom"},{"provider":"y","pluginError":false},{"provider":"z","pluginError":null}]"#)
+        precondition(textPluginError[0].pluginError == "boom" && textPluginError[0].pluginFailed)
+        precondition(textPluginError[1].pluginError == nil && !textPluginError[1].pluginFailed)
+        precondition(textPluginError[2].pluginError == nil && !textPluginError[2].pluginFailed)
+
+        // One undecodable row is skipped; the rest of the group still shows.
+        let mixedQuotas = try decode(LossyDecodableList<RemoteUsageQuota>.self, #"[{"provider":"a","windows":[{"name":"5h","used":1}]},{"provider":"bad","windows":"oops"},"not-an-object",{"provider":"c"}]"#)
+        precondition(mixedQuotas.elements.map { $0.provider } == ["a", "c"] && mixedQuotas.skipped == 2, "A bad quota row must only drop itself")
+        let emptyQuotas = try decode(LossyDecodableList<RemoteUsageQuota>.self, "[]")
+        precondition(emptyQuotas.elements.isEmpty && emptyQuotas.skipped == 0)
+        print("PASS: /api/usage/quotas boolean/string pluginError and per-row lossy decoding (real 2026-11-28 response)")
+
         print("PASS: Phase 3 quota alerts, notification dedup, quick-switch planner & widget snapshot contracts")
         print("PASS: Phase 2 error aggregation & custom usage date range contracts")
         print("PASS: OAuth callback normalization, http-only + port/path preflight & real 400 mapping")

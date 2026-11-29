@@ -2411,7 +2411,11 @@ struct RemoteUsageQuota: Decodable, Identifiable, Equatable {
     let windows: [RemoteQuotaWindow]
     let balance: String?
     let error: String?
+    /// Text form of the plugin failure. Servers send pluginError either as a message string or as
+    /// a bare boolean flag (agy-cli: `"pluginError": true` with the message in `error`). A boolean
+    /// leaves this nil so callers fall back to `error`; `pluginFailed` carries the flag itself.
     let pluginError: String?
+    let pluginFailed: Bool
     let readAt: String?
     let until: String?
     let renew: String?
@@ -2430,10 +2434,49 @@ struct RemoteUsageQuota: Decodable, Identifiable, Equatable {
         windows = try c.decodeIfPresent([RemoteQuotaWindow].self, forKey: .windows) ?? []
         balance = try c.decodeIfPresent(String.self, forKey: .balance)
         error = try c.decodeIfPresent(String.self, forKey: .error)
-        pluginError = try c.decodeIfPresent(String.self, forKey: .pluginError)
+        if let text = try? c.decodeIfPresent(String.self, forKey: .pluginError) {
+            pluginError = text
+            pluginFailed = !text.isEmpty
+        } else if let flag = try? c.decodeIfPresent(Bool.self, forKey: .pluginError) {
+            pluginError = nil
+            pluginFailed = flag
+        } else {
+            pluginError = nil
+            pluginFailed = false
+        }
         readAt = try c.decodeIfPresent(String.self, forKey: .readAt)
         until = try c.decodeIfPresent(String.self, forKey: .until)
         renew = try c.decodeIfPresent(String.self, forKey: .renew)
+    }
+}
+
+/// Decodes a JSON array element by element: an element that fails to decode is skipped and
+/// counted instead of failing the whole list, so one malformed quota row cannot blank the page.
+struct LossyDecodableList<Element: Decodable>: Decodable {
+    let elements: [Element]
+    let skipped: Int
+
+    /// Accepts any JSON value without reading it; decoding it only advances the container.
+    private struct Skip: Decodable {
+        init(from decoder: Decoder) throws {}
+    }
+
+    init(from decoder: Decoder) throws {
+        var container = try decoder.unkeyedContainer()
+        var items: [Element] = []
+        var skipped = 0
+        if let count = container.count { items.reserveCapacity(count) }
+        while !container.isAtEnd {
+            if let item = try? container.decode(Element.self) {
+                items.append(item)
+            } else {
+                // A failed decode does not advance the container; consume the bad element first.
+                skipped += 1
+                if (try? container.decode(Skip.self)) == nil { break }
+            }
+        }
+        elements = items
+        self.skipped = skipped
     }
 }
 
