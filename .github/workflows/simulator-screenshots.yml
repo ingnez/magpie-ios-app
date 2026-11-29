@@ -12,6 +12,7 @@ on:
           - testCaptureOAuthAccounts
           - testCapturePhase2DarkAndFeatures
           - testCapturePhase3AlertsSwitchWidget
+          - testCaptureRealQuotasUsage
 
 jobs:
   screenshots:

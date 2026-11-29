@@ -356,6 +356,9 @@ RESPONSES = {
     "/api/tune": TUNE,
     "/api/model-price": MODEL_PRICE,
     "/api/privacy-model": PRIVACY_MODEL,
+    # Real /api/usage/quotas response (2026-11-28, emails anonymised); row 5 has pluginError: true.
+    # Only served as /api/usage/quotas when FixtureHTTPServer(realQuotas: true) asks for it.
+    "/fixtures/usage-quotas-real": json.loads((Path(__file__).resolve().parent / "Fixtures" / "usage-quotas-20261128-agy-pluginError.json").read_text()),
 }
 
 class Handler(BaseHTTPRequestHandler):

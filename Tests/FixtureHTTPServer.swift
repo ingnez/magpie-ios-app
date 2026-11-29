@@ -13,9 +13,12 @@ final class FixtureHTTPServer {
     private var responses: [String: Any]
     var port: UInt16 { listener.port!.rawValue }
 
-    init(phase3: Bool = false) throws {
+    init(phase3: Bool = false, realQuotas: Bool = false) throws {
         let file = Bundle(for: FixtureHTTPServer.self).url(forResource: "mock-responses", withExtension: "json")!
         responses = try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as! [String: Any]
+        if realQuotas, let real = responses["/fixtures/usage-quotas-real"] {
+            responses["/api/usage/quotas"] = real
+        }
         if phase3, var state = responses["/api/providers"] as? [String: Any], var providers = state["providers"] as? [[String: Any]] {
             for i in providers.indices where providers[i]["id"] as? String == "antigravity" {
                 var account = providers[i]["account"] as! [String: Any]

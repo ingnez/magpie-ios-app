@@ -75,6 +75,38 @@ final class MagpieScreenshotTests: XCTestCase {
     }
     private func tab(_ id: String, app: XCUIApplication) { tap("tab.\(id)", app: app) }
 
+    /// Usage page against the real 2026-11-28 /api/usage/quotas body (row 5: agy-cli pluginError: true).
+    func testCaptureRealQuotasUsage() throws {
+        let server = try FixtureHTTPServer(realQuotas: true)
+        fixture = server
+        let app = XCUIApplication()
+        app.launch()
+        tap("连接 magpie web", app: app)
+        let name = app.textFields["例如：家里 NAS / 云服务器"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap(); name.typeText("演示实例 · 真实额度响应")
+        let address = app.textFields["https://your-host:3430/?k=..."]
+        address.tap(); address.typeText("http://127.0.0.1:\(server.port)/?k=fixture-only-not-a-real-key")
+        tap("保存并连接", app: app)
+        XCTAssertTrue(app.staticTexts["1 模型在线"].waitForExistence(timeout: 20))
+
+        tab("usage", app: app)
+        XCTAssertTrue(app.staticTexts["用量趋势"].waitForExistence(timeout: 10))
+        let count = app.staticTexts["5 张"]
+        XCTAssertTrue(count.waitForExistence(timeout: 20), "All 5 quota rows must decode, including pluginError: true")
+        let scroller = app.scrollViews.firstMatch
+        let section = app.staticTexts["订阅额度与余额窗口"]
+        for _ in 0..<10 where !(section.exists && section.isHittable) { scroller.swipeUp() }
+        XCTAssertTrue(section.exists, "Quota section must be on the usage page")
+        XCTAssertFalse(app.staticTexts["暂无订阅或余额窗口信息"].exists, "Quota group must not collapse to the empty state")
+        shot("R1-usage-real-quotas-top")
+        let ineligible = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "not eligible for Antigravity")).firstMatch
+        for _ in 0..<40 where !(ineligible.exists && ineligible.isHittable) { scroller.swipeUp() }
+        XCTAssertTrue(ineligible.exists, "Boolean pluginError row must show the server error text")
+        shot("R2-usage-real-quotas-agy-pro-error")
+        XCTAssertTrue(server.trace().contains { $0["path"] as? String == "/api/usage/quotas" }, "Must call /api/usage/quotas")
+    }
+
     func testCaptureAllTabs() throws {
         let server = try FixtureHTTPServer()
         fixture = server
